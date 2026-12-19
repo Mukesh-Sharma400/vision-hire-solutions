@@ -1,30 +1,42 @@
 "use client";
 
-import Header from "./Header";
-import Footer from "./Footer";
 import styled from "styled-components";
+import Footer from "./Footer";
+import Header from "./Header";
 
 export default function BaseLayout({ children }) {
   return (
-    <DisplayWrapper>
+    <Wrapper>
+      <SkipLink href="#content">Skip to content</SkipLink>
       <Header />
-      {children}
+      <main id="content">{children}</main>
       <Footer />
-    </DisplayWrapper>
+    </Wrapper>
   );
 }
 
-const DisplayWrapper = styled.div`
-  max-width: 1440px;
-  margin: 0 auto;
+const Wrapper = styled.div`
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 
-  @media (max-width: 1440px) {
-    margin: 0 50px;
+  > main {
+    flex: 1;
   }
-  @media (max-width: 1024px) {
-    margin: 0 40px;
-  }
-  @media (max-width: 768px) {
-    margin: 0 20px;
+`;
+
+// Appears when reached with the keyboard
+const SkipLink = styled.a`
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 10px 16px;
+  color: white;
+  background: var(--ink);
+  border-radius: var(--radius-small);
+
+  &:not(:focus) {
+    transform: translateY(-200%);
   }
 `;

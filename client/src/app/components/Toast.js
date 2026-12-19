@@ -1,24 +1,17 @@
 import styled from "styled-components";
 
 export default function Toast({ message }) {
-  return <DisplayWrapper>{message}</DisplayWrapper>;
+  return <Wrapper>{message}</Wrapper>;
 }
 
-const DisplayWrapper = styled.div`
-  width: 400px;
-  height: 50px;
-  border-radius: 10px;
-  font-size: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: black;
-  background: white;
-  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-  border: 1px solid rgba(225, 225, 225, 1);
-
-  @media (max-width: 400px) {
-    width: 300px;
-    font-size: 14px;
-  }
+const Wrapper = styled.div`
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 13px 20px;
+  font-weight: 600;
+  color: white;
+  background: var(--ink);
+  border-left: 5px solid var(--marigold);
+  border-radius: var(--radius-small);
+  box-shadow: 0 10px 30px rgba(16, 35, 31, 0.25);
 `;
