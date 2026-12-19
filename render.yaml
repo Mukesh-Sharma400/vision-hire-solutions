@@ -1,0 +1,23 @@
+# Sets up the API on Render: dashboard.render.com > New > Blueprint.
+# See "Put it online" in README.md.
+services:
+  - type: web
+    name: vision-hire-solutions-api
+    runtime: node
+    plan: free # sleeps after 15 quiet minutes; pick a paid plan for real users
+    region: singapore # the closest to India
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 26.15.0
+      - key: TRUST_PROXY
+        value: "3"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false # Render asks for it, so it never ends up in Git
