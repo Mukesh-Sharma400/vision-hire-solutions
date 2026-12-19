@@ -32,7 +32,8 @@ textarea {
   border: none;
 }
 
-.custom-tooltip {
-  --bs-tooltip-bg: #6598f3 !important;
-  --bs-tooltip-color: white !important;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

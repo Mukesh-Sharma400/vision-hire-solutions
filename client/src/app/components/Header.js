@@ -1,34 +1,23 @@
 import Link from "next/link";
 import Image from "next/image";
 import styled from "styled-components";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { routes } from "@/app/data/site";
 import { MenuDropdown } from "./MenuDropdown";
+import { DASHBOARDS, useAuth } from "./Providers";
+import { LinkButton } from "./ui";
 
 import logo from "../../../public/assets/logo.jpg";
 
 export default function Header() {
   const pathName = usePathname();
+  const { user, isLoading } = useAuth();
   const [menuOpened, setMenuOpened] = useState(false);
-
-  const routes = [
-    { path: "/jobs", label: "Find Jobs" },
-    { path: "/about", label: "About Us" },
-    { path: "/contact", label: "Contact Us" },
-  ];
 
   const handleMenu = () => {
     setMenuOpened(!menuOpened);
   };
-
-  useEffect(() => {
-    const tooltipTriggerList = [].slice.call(
-      document.querySelectorAll('[data-bs-toggle="tooltip"]')
-    );
-    const tooltipList = tooltipTriggerList.map((tooltipTriggerEl) => {
-      return new window.bootstrap.Tooltip(tooltipTriggerEl);
-    });
-  }, []);
 
   return (
     <>
@@ -37,24 +26,29 @@ export default function Header() {
           <Logo src={logo} alt="Vision Hire Solutions" quality={100} />
         </HomeRoute>
         <Routes>
-          {routes.map((route, index) => (
+          {routes.map((route) => (
             <Route
-              key={index}
+              key={route.path}
               href={route.path}
               className={pathName === route.path ? "active" : ""}
             >
               {route.label}
             </Route>
           ))}
-          <SearchBtn
-            data-bs-toggle="tooltip"
-            data-bs-title="Search"
-            data-bs-custom-class="custom-tooltip"
-          >
+          <SearchBtn href="/jobs" aria-label="Search jobs">
             <i className="bi bi-search"></i>
           </SearchBtn>
+          {!isLoading && (
+            <LinkButton href={user ? DASHBOARDS[user.role] : "/login"}>
+              {user ? "Dashboard" : "Log in"}
+            </LinkButton>
+          )}
         </Routes>
-        <Hamburger onClick={handleMenu}>
+        <Hamburger
+          aria-label="Menu"
+          aria-expanded={menuOpened}
+          onClick={handleMenu}
+        >
           {menuOpened ? (
             <i className="bi bi-caret-right-fill"></i>
           ) : (
@@ -114,7 +108,7 @@ const Route = styled(Link)`
   }
 `;
 
-const SearchBtn = styled.button`
+const SearchBtn = styled(Link)`
   width: 50px;
   height: 50px;
   display: flex;

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import styled from "styled-components";
 
 export default function Trending() {
@@ -37,8 +38,12 @@ export default function Trending() {
         </Description>
       </LeftSide>
       <RightSide>
-        {jobs.map((job, index) => (
-          <Job key={index} data-aos="fade-up">
+        {jobs.map((job) => (
+          <Job
+            key={job}
+            href={`/jobs?q=${encodeURIComponent(job)}`}
+            data-aos="fade-up"
+          >
             {job}
           </Job>
         ))}
@@ -120,7 +125,7 @@ const RightSide = styled.div`
   }
 `;
 
-const Job = styled.p`
+const Job = styled(Link)`
   width: fit-content;
   height: fit-content;
   display: flex;

@@ -1,18 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect } from "react";
 import styled from "styled-components";
 
+import { company, developer, routes } from "@/app/data/site";
 import logo from "../../../public/assets/logo.jpg";
 
 export default function Footer() {
-  const phoneNumber = "+917021739604";
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
     {
       className: "bi bi-whatsapp",
-      href: `https://wa.me/${phoneNumber}`,
+      href: `https://wa.me/${company.phone.replace("+", "")}`,
       tooltip: "WhatsApp",
       ariaLabel: "WhatsApp",
     },
@@ -36,26 +35,11 @@ export default function Footer() {
     },
   ];
 
-  const routesData = [
-    { path: "/jobs", label: "Find Jobs" },
-    { path: "/about", label: "About Us" },
-    { path: "/contact", label: "Contact Us" },
-  ];
-
-  useEffect(() => {
-    const tooltipTriggerList = [].slice.call(
-      document.querySelectorAll('[data-bs-toggle="tooltip"]')
-    );
-    const tooltipList = tooltipTriggerList.map((tooltipTriggerEl) => {
-      return new window.bootstrap.Tooltip(tooltipTriggerEl);
-    });
-  }, []);
-
   return (
     <DisplayWrapper>
       <ColumnsWrapper>
         <Column1>
-          <Logo src={logo} alt="MJ Interior" />
+          <Logo src={logo} alt={company.name} />
           <Description>
             Discover job opportunities and career advice tailored to help you
             excel. Empowering professionals to achieve their goals with Vision
@@ -68,9 +52,8 @@ export default function Footer() {
                 className={link.className}
                 href={link.href}
                 target="_blank"
-                data-bs-toggle="tooltip"
-                data-bs-title={link.tooltip}
-                data-bs-custom-class="custom-tooltip"
+                rel="noreferrer"
+                title={link.tooltip}
                 aria-label={link.ariaLabel}
               ></SocialLink>
             ))}
@@ -79,7 +62,7 @@ export default function Footer() {
         <Column2>
           <SectionHeading>Pages</SectionHeading>
           <PagesWrapper>
-            {routesData.map((page) => (
+            {routes.map((page) => (
               <Page key={page.path} href={page.path}>
                 {page.label}
               </Page>
@@ -97,8 +80,8 @@ export default function Footer() {
         <RightSide>
           <p>
             Designed and Developed by{" "}
-            <a href="https://mukesh-sharma.vercel.app" target="_blank">
-              Mukesh Sharma
+            <a href={developer.url} target="_blank">
+              {developer.name}
             </a>
           </p>
         </RightSide>

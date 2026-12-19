@@ -1,0 +1,56 @@
+# Vision Hire Solutions
+
+A job portal for India, where job seekers apply for jobs, companies post them, and an admin approves and manages everything.
+
+Built by [Mukesh Sharma](https://mukesh-sharma.vercel.app/).
+
+| Folder   | What it is                                                 |
+| -------- | ---------------------------------------------------------- |
+| `client` | The website: Next.js (App Router) and styled-components    |
+| `server` | The API: Node.js, Express and MongoDB (Mongoose)           |
+
+## Who can do what
+
+| Role       | Can                                                                                                    |
+| ---------- | ------------------------------------------------------------------------------------------------------ |
+| Job seeker | Keep a profile and resume, save jobs, apply, follow and withdraw applications                          |
+| Company    | Post, edit and close jobs, see applicants and their resumes, set each application's status             |
+| Admin      | Approve companies and jobs, block users, see all applications, and answer contact messages              |
+
+A job is public once an admin has approved both the job and its company. Editing a job, or changing a company's name, sends it for approval again.
+
+## Try it out
+
+Requires Node.js 22 or newer. MongoDB is not needed for this.
+
+```bash
+cd server && npm install && npm run dev:memory   # API with sample data, port 4000
+cd client && npm install && npm run dev          # website, in a second terminal
+```
+
+Open [http://localhost:3000](http://localhost:3000). The sample accounts are in `server/src/scripts/demo-data.js`. Everything is lost when the API stops, and the first run downloads a copy of MongoDB.
+
+## Use a real database
+
+1. Copy `server/.env.example` to `server/.env`. Fill in `MONGODB_URI` (from [MongoDB Atlas](https://www.mongodb.com/atlas) or your computer) and `JWT_SECRET`.
+2. Fill in the `ADMIN_` settings and run `npm run create-admin` in `server`. Admins can't sign up on the website.
+3. Start the API with `npm run dev`.
+
+For development, you can run `npm run seed` instead of step 2. It adds the sample data and a sample admin, and only works on an empty database.
+
+## Put it online
+
+1. **Database:** create a MongoDB Atlas cluster.
+2. **API:** deploy `server` to a Node.js host such as Render, with the start command `npm start`. Set `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET` and `TRUST_PROXY` (see `.env.example`).
+3. **Website:** deploy `client` to Vercel. Set `API_URL` to the API's address, then redeploy, because it is read when the site is built.
+
+## Commands
+
+| In       | Command                | What it does                                   |
+| -------- | ---------------------- | ---------------------------------------------- |
+| `server` | `npm test`             | Tests the API against a temporary database     |
+| `server` | `npm run dev`          | Starts the API and restarts it on changes      |
+| `server` | `npm run create-admin` | Creates the admin account from `.env`          |
+| `client` | `npm run dev`          | Starts the website for development             |
+| `client` | `npm run build`        | Makes the production build                     |
+| `client` | `npm run lint`         | Checks the code                                |

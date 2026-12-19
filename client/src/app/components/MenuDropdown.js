@@ -1,6 +1,8 @@
 import styled from "styled-components";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { routes } from "@/app/data/site";
+import { DASHBOARDS, useAuth } from "./Providers";
 
 export const MenuDropdown = ({ menuOpened, setMenuOpened }) => {
   const menuRef = useRef();
@@ -8,18 +10,11 @@ export const MenuDropdown = ({ menuOpened, setMenuOpened }) => {
   const pathName = usePathname();
   const [screenWidth, setScreenWidth] = useState(null);
 
-  const routes = [
-    { path: "/jobs", label: "Find Jobs" },
-    { path: "/about", label: "About Us" },
-    { path: "/contact", label: "Contact Us" },
-  ];
+  const { user } = useAuth();
 
   const handleRouteClick = ({ route }) => {
-    router.push(route);
-  };
-
-  const handleButtonClick = () => {
     setMenuOpened(false);
+    router.push(route);
   };
 
   useEffect(() => {
@@ -75,7 +70,13 @@ export const MenuDropdown = ({ menuOpened, setMenuOpened }) => {
             {route.label}
           </Route>
         ))}
-        <SearchBtn onClick={handleButtonClick}>Search</SearchBtn>
+        <AccountBtn
+          onClick={() =>
+            handleRouteClick({ route: user ? DASHBOARDS[user.role] : "/login" })
+          }
+        >
+          {user ? "Dashboard" : "Log in"}
+        </AccountBtn>
       </RoutesWrapper>
     </DisplayWrapper>
   );
@@ -95,6 +96,7 @@ const DisplayWrapper = styled.div`
         : props.$menuOpened
         ? "5%"
         : `-${props.$screenWidth}px`};
+    visibility: ${(props) => (props.$menuOpened ? "visible" : "hidden")};
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -136,7 +138,7 @@ const Route = styled.button`
   }
 `;
 
-const SearchBtn = styled.button`
+const AccountBtn = styled.button`
   font-size: 18px;
   font-weight: 600;
   color: white;

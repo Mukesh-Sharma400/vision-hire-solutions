@@ -1,36 +1,24 @@
 "use client";
 
 import styled from "styled-components";
-import { useEffect, useState } from "react";
+import { LinkButton } from "@/app/components/ui";
 
 export default function Ready() {
-  const [screenWidth, setScreenWidth] = useState(0);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setScreenWidth(window.innerWidth);
-    };
-
-    setScreenWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
   return (
     <DisplayWrapper>
       <LeftSide>
-        <Heading>Ready for your next hire?</Heading>
+        <Heading>Ready for your next step?</Heading>
         <Description>
-          Find opportunities that align with your passion, skills, and
-          aspirations to take your next big step.
+          Find opportunities that match your skills and goals, or reach the
+          people your company is looking for.
         </Description>
       </LeftSide>
-      <ApplyBtn data-aos={screenWidth > 768 ? "fade-right" : "fade-up"}>
-        Apply and Start Today
-      </ApplyBtn>
+      <Actions data-aos="fade-up">
+        <LinkButton href="/register">Find a job</LinkButton>
+        <LinkButton href="/register?role=company" $light>
+          Post a job
+        </LinkButton>
+      </Actions>
     </DisplayWrapper>
   );
 }
@@ -86,22 +74,9 @@ const Description = styled.p`
   }
 `;
 
-const ApplyBtn = styled.button`
-  width: fit-content;
-  height: 50px;
+const Actions = styled.div`
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  color: white;
-  background-color: black;
-  font-size: 16px;
-  padding: 0 20px;
-  border-radius: 30px;
-  cursor: pointer;
-
-  &:hover {
-    background-color: #6598f3;
-    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-    transition: all 0.3s ease-in-out !important;
-  }
+  gap: 1rem;
 `;

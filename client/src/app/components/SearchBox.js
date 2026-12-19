@@ -1,20 +1,39 @@
 "use client";
 
 import styled from "styled-components";
+import { useRouter } from "next/navigation";
 
-export default function SearchBox() {
+// `filters` are the other choices to keep when searching again
+export default function SearchBox({ query = "", filters = {} }) {
+  const router = useRouter();
+
+  const handleSearch = (event) => {
+    event.preventDefault();
+    const q = new FormData(event.currentTarget).get("q").trim();
+    const params = new URLSearchParams({ ...filters, ...(q && { q }) });
+    router.push(`/jobs?${params}`);
+  };
+
   return (
-    <DisplayWrapper data-aos="zoom-in-up">
+    <DisplayWrapper role="search" onSubmit={handleSearch} data-aos="zoom-in-up">
       <SearchIcon>
         <i className="bi bi-search"></i>
       </SearchIcon>
-      <SearchInput placeholder="Job title or keyword" />
-      <SearchBtn>Search</SearchBtn>
+      <SearchInput
+        key={query}
+        name="q"
+        type="search"
+        maxLength={100}
+        defaultValue={query}
+        aria-label="Job title, skill or company"
+        placeholder="Job title, skill or company"
+      />
+      <SearchBtn type="submit">Search</SearchBtn>
     </DisplayWrapper>
   );
 }
 
-const DisplayWrapper = styled.div`
+const DisplayWrapper = styled.form`
   width: 70%;
   height: fit-content;
   display: flex;

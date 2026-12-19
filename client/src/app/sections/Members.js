@@ -3,30 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import styled from "styled-components";
-
-import person1 from "../../../public/assets/person1.jpg";
-import person2 from "../../../public/assets/person2.jpg";
-import person3 from "../../../public/assets/person3.jpg";
+import { members } from "@/app/data/site";
 
 export default function Members() {
-  const members = [
-    {
-      image: person1,
-      name: "John Doe",
-      position: "Team Lead",
-    },
-    {
-      image: person2,
-      name: "Jane Smith",
-      position: "Project Manager",
-    },
-    {
-      image: person3,
-      name: "Michael Johnson",
-      position: "Developer",
-    },
-  ];
-
   return (
     <DisplayWrapper>
       <HeadingWrapper>

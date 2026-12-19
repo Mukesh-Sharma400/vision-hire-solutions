@@ -2,40 +2,10 @@
 
 import Link from "next/link";
 import styled from "styled-components";
+import { JobCard } from "@/app/components/JobCard";
 
-export default function Jobs() {
-  const jobs = [
-    {
-      id: "1",
-      icon: "bi-briefcase",
-      title: "Software Engineer",
-      location: "Bengaluru, India",
-      type: "Full-time",
-      salary: "₹12,00,000/year",
-      tags: ["Software Development", "JavaScript", "Node.js"],
-      postedOn: "Jan 5, 2025",
-    },
-    {
-      id: "2",
-      icon: "bi-laptop",
-      title: "UI/UX Designer",
-      location: "Mumbai, India",
-      type: "Part-time",
-      salary: "₹6,00,000/year",
-      tags: ["UI Design", "UX Research", "Figma"],
-      postedOn: "Jan 3, 2025",
-    },
-    {
-      id: "3",
-      icon: "bi-building",
-      title: "Product Manager",
-      location: "Hyderabad, India",
-      type: "Remote",
-      salary: "₹15,00,000/year",
-      tags: ["Product Management", "Agile", "Scrum"],
-      postedOn: "Jan 2, 2025",
-    },
-  ];
+export default function Jobs({ jobs }) {
+  if (jobs.length === 0) return null;
 
   return (
     <DisplayWrapper>
@@ -46,20 +16,8 @@ export default function Jobs() {
         </AllJobsBtn>
       </HeadingWrapper>
       <JobsWrapper>
-        {jobs.map((job, index) => (
-          <JobWrapper key={index} data-aos="fade-up">
-            <JobIcon>
-              <i className={job.icon}></i>
-            </JobIcon>
-            <JobTitle>{job.title}</JobTitle>
-            <JobDescription>
-              <i className="bi bi-geo-alt-fill"></i> {job.location}{" "}
-              <span>/</span> {job.type}
-            </JobDescription>
-            <JobSalary>
-              <span>{job.salary}</span> Avg. salary
-            </JobSalary>
-          </JobWrapper>
+        {jobs.map((job) => (
+          <JobCard key={job._id} job={job} />
         ))}
       </JobsWrapper>
     </DisplayWrapper>
@@ -154,85 +112,5 @@ const JobsWrapper = styled.div`
   }
   @media (max-width: 600px) {
     grid-template-columns: 1fr;
-  }
-`;
-
-const JobWrapper = styled.div`
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 2rem;
-  border-radius: 15px;
-  cursor: pointer;
-  box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px,
-    rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
-
-  &:hover {
-    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-    transition: box-shadow 0.3s ease-in-out !important;
-  }
-
-  @media (max-width: 320px) {
-    padding: 1.5rem 1rem;
-  }
-`;
-
-const JobIcon = styled.div`
-  width: 70px;
-  height: 70px;
-  min-width: 70px;
-  min-height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  color: black;
-  background-color: #f5f5fa;
-  border-radius: 50%;
-
-  @media (max-width: 320px) {
-    width: 60px;
-    height: 60px;
-    min-width: 60px;
-    min-height: 60px;
-    font-size: 25px;
-  }
-`;
-
-const JobTitle = styled.p`
-  color: black;
-  font-size: 20px;
-  font-weight: 700;
-`;
-
-const JobDescription = styled.p`
-  color: #8083a3;
-  font-size: 17px;
-
-  span {
-    margin: 0 7px;
-  }
-
-  @media (max-width: 320px) {
-    font-size: 15px;
-  }
-`;
-
-const JobSalary = styled.p`
-  font-size: 14px;
-  margin-top: 10px;
-
-  span {
-    font-weight: 600;
-    border: 1px solid darkgray;
-    padding: 6px 12px;
-    border-radius: 25px;
-    margin-right: 10px;
-  }
-
-  @media (max-width: 320px) {
-    font-size: 12px;
   }
 `;

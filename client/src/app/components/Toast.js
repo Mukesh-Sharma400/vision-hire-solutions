@@ -6,7 +6,10 @@ export default function Toast({ message }) {
 
 const DisplayWrapper = styled.div`
   width: 400px;
-  height: 50px;
+  max-width: 90vw;
+  min-height: 50px;
+  padding: 10px 20px;
+  text-align: center;
   border-radius: 10px;
   font-size: 16px;
   display: flex;
@@ -18,7 +21,6 @@ const DisplayWrapper = styled.div`
   border: 1px solid rgba(225, 225, 225, 1);
 
   @media (max-width: 400px) {
-    width: 300px;
     font-size: 14px;
   }
 `;
