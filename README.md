@@ -41,7 +41,7 @@ For development, you can run `npm run seed` instead of step 2. It adds the sampl
 ## Put it online
 
 1. **Database:** create a MongoDB Atlas cluster.
-2. **API:** deploy `server` to a Node.js host such as Render, with the start command `npm start`. Set `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET` and `TRUST_PROXY` (see `.env.example`).
+2. **API:** in Render, choose New > Blueprint and pick this repository. `render.yaml` has the settings, and Render asks only for `MONGODB_URI`. Then create the admin account by running `npm run create-admin` on your computer, with the same `MONGODB_URI` in `server/.env`.
 3. **Website:** deploy `client` to Vercel. Set `API_URL` to the API's address, then redeploy, because it is read when the site is built.
 
 ## Commands
