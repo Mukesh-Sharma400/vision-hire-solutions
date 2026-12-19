@@ -1,13 +1,13 @@
 "use client";
 
-import { Item, ListPage, LongText, TextLink } from "@/app/components/ListPage";
-import { Badge, Button } from "@/app/components/ui";
+import { Item, ListPage, LongText } from "@/app/components/ListPage";
+import { Badge, Button, TextLink } from "@/app/components/ui";
 import { formatDate } from "@/app/lib/jobs";
 
 const FILTERS = [
   { value: "pending", label: "Waiting" },
   { value: "approved", label: "Approved" },
-  { value: "rejected", label: "Rejected" },
+  { value: "rejected", label: "Not approved" },
   { value: "", label: "All" },
 ];
 
@@ -19,7 +19,7 @@ export default function AdminCompaniesPage() {
       filters={FILTERS}
       initialFilter="pending"
       searchLabel="Company name"
-      empty="No companies here."
+      empty={{ title: "No companies here" }}
       renderItem={(company, act) => {
         const set = (status, message) => () =>
           act("PATCH", `/admin/companies/${company._id}`, { status }, message);
@@ -27,8 +27,8 @@ export default function AdminCompaniesPage() {
           <Item
             title={company.name}
             lines={[
-              [company.industry, company.location].filter(Boolean).join(" / "),
-              company.owner && `${company.owner.name} / ${company.owner.email}`,
+              [company.industry, company.location].filter(Boolean).join(", "),
+              company.owner && `${company.owner.name}, ${company.owner.email}`,
               `Joined on ${formatDate(company.createdAt)}`,
             ]}
             badge={
@@ -40,10 +40,18 @@ export default function AdminCompaniesPage() {
             actions={
               <>
                 {company.status !== "approved" && (
-                  <Button onClick={set("approved", "Company approved")}>Approve</Button>
+                  <Button onClick={set("approved", "Company approved")}>
+                    Approve
+                  </Button>
                 )}
                 {company.status !== "rejected" && (
-                  <Button $light onClick={set("rejected", "Company rejected. Its jobs are hidden.")}>
+                  <Button
+                    $kind="plain"
+                    onClick={set(
+                      "rejected",
+                      "Company rejected. Its jobs are hidden.",
+                    )}
+                  >
                     Reject
                   </Button>
                 )}

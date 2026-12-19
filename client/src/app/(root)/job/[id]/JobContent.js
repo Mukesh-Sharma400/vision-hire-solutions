@@ -3,105 +3,188 @@
 import styled from "styled-components";
 import { ApplyPanel } from "@/app/components/ApplyPanel";
 import { JobCard, JobFacts, Tags } from "@/app/components/JobCard";
-import { Card, PageTitle, SoftText } from "@/app/components/ui";
+import {
+  Card,
+  CardTitle,
+  Container,
+  PageTitle,
+  SectionTitle,
+  SoftText,
+  TextLink,
+} from "@/app/components/ui";
+import { formatSalary } from "@/app/lib/jobs";
 
 const Points = ({ heading, points }) =>
   points.length > 0 && (
-    <>
+    <section>
       <h2>{heading}</h2>
       <ul>
         {points.map((point) => (
           <li key={point}>{point}</li>
         ))}
       </ul>
-    </>
+    </section>
   );
 
 export default function JobContent({ job, related }) {
   const { company } = job;
+  const companyFacts = [company.industry, company.location].filter(Boolean);
   return (
-    <DisplayWrapper>
-      <Main>
-        <JobDetails>
+    <>
+      <Top>
+        <Container>
+          <TextLink href="/jobs">All jobs</TextLink>
           <PageTitle>{job.title}</PageTitle>
+          <p>{company.name}</p>
           <JobFacts job={job} />
-          <Tags tags={job.tags} date={job.publishedAt} />
-          <ApplyPanel key={job._id} jobId={job._id} />
-          <h2>Overview</h2>
-          <LongText>{job.overview}</LongText>
-          <Points heading="Responsibilities" points={job.responsibilities} />
-          <Points heading="Qualifications" points={job.qualifications} />
-          <h2>About {company.name}</h2>
-          <SoftText>
-            {[company.industry, company.location].filter(Boolean).join(" / ")}
-          </SoftText>
-          {company.about && <LongText>{company.about}</LongText>}
-          {company.website && (
-            <a href={company.website} target="_blank" rel="noreferrer nofollow">
-              Visit website <i className="bi bi-box-arrow-up-right"></i>
-            </a>
+        </Container>
+      </Top>
+      <Layout>
+        <Side>
+          <Card>
+            <Salary>{formatSalary(job.salary)}</Salary>
+            <SoftText>Average salary</SoftText>
+            <ApplyPanel key={job._id} jobId={job._id} />
+          </Card>
+        </Side>
+        <Details>
+          <section>
+            <h2>About this job</h2>
+            <p>{job.overview}</p>
+          </section>
+          <Points heading="What you'll do" points={job.responsibilities} />
+          <Points heading="What you'll need" points={job.qualifications} />
+          {job.tags.length > 0 && (
+            <section>
+              <h2>Skills</h2>
+              <Tags tags={job.tags} />
+            </section>
           )}
-        </JobDetails>
-      </Main>
+          <Card>
+            <CardTitle>{company.name}</CardTitle>
+            {companyFacts.length > 0 && (
+              <SoftText>{companyFacts.join(", ")}</SoftText>
+            )}
+            {company.about && <p>{company.about}</p>}
+            {company.website && (
+              <TextLink
+                href={company.website}
+                target="_blank"
+                rel="noreferrer nofollow"
+              >
+                Visit website
+              </TextLink>
+            )}
+          </Card>
+        </Details>
+      </Layout>
       {related.length > 0 && (
         <Related>
-          <h2>Jobs you might be interested in</h2>
-          {related.map((other) => (
-            <JobCard key={other._id} job={other} />
-          ))}
+          <SectionTitle>Similar jobs</SectionTitle>
+          <div>
+            {related.map((other) => (
+              <JobCard key={other._id} job={other} />
+            ))}
+          </div>
         </Related>
       )}
-    </DisplayWrapper>
+    </>
   );
 }
 
-const DisplayWrapper = styled.div`
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
-  align-items: start;
-  gap: 2rem;
-  margin: 1rem 0 4rem;
+const Top = styled.section`
+  padding: 28px 0 36px;
+  background: var(--mist);
 
-  @media (max-width: 1024px) {
-    grid-template-columns: minmax(0, 1fr);
+  h1 {
+    margin-top: 16px;
+  }
+  h1 + p {
+    margin: 6px 0 10px;
+    font-size: 20px;
+    font-weight: 600;
   }
 `;
 
-const Main = styled.main`
-  min-width: 0;
+const Layout = styled(Container)`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: clamp(28px, 5vw, 72px);
+  padding-top: 40px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 20px;
+  }
 `;
 
-const JobDetails = styled(Card)`
+/* Before the details in reading order, so on phones it comes first */
+const Side = styled.aside`
+  grid-column: 2;
+  position: sticky;
+  top: 94px;
+
+  @media (max-width: 960px) {
+    grid-column: 1;
+    position: static;
+  }
+`;
+
+const Salary = styled.p`
+  font-family: var(--heading);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+`;
+
+const Details = styled.div`
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  gap: 36px;
+  max-width: 70ch;
   overflow-wrap: anywhere;
 
   h2 {
-    font-size: 20px;
-    font-weight: 900;
-    margin: 1.75rem 0 0.5rem !important;
+    font-size: 27px;
   }
-  ul {
-    margin: 0;
-    padding-left: 1.25rem;
+  section > h2 {
+    margin-bottom: 10px;
   }
-  a {
-    font-weight: 600;
+  p {
+    white-space: pre-line;
+  }
+  section > ul:not([aria-label]) {
+    padding-left: 22px;
+    list-style: disc;
+
+    li {
+      padding: 4px 0 4px 4px;
+    }
+    li::marker {
+      color: var(--teal);
+    }
+  }
+  h2 ~ p,
+  h2 ~ a {
+    display: block;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 960px) {
+    grid-row: auto;
   }
 `;
 
-const LongText = styled.p`
-  white-space: pre-line;
-`;
+const Related = styled(Container).attrs({ as: "section" })`
+  padding-top: 72px;
+  padding-bottom: 88px;
 
-const Related = styled.aside`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-
-  h2 {
-    font-size: 16px;
-    font-weight: 600;
-  }
-  a {
-    height: auto;
+  > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 16px;
+    margin-top: 24px;
   }
 `;

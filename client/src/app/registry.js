@@ -1,28 +1,23 @@
 "use client";
 
-import AOS from "aos";
-import "aos/dist/aos.css";
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import { useServerInsertedHTML } from "next/navigation";
 import { ServerStyleSheet, StyleSheetManager } from "styled-components";
 
+// Puts the styles in the page sent by the server, so it never appears unstyled
 export default function StyledComponentsRegistry({ children }) {
-  const [styledComponentsStyleSheet] = useState(() => new ServerStyleSheet());
+  const [styleSheet] = useState(() => new ServerStyleSheet());
 
   useServerInsertedHTML(() => {
-    const styles = styledComponentsStyleSheet.getStyleElement();
-    styledComponentsStyleSheet.instance.clearTag();
+    const styles = styleSheet.getStyleElement();
+    styleSheet.instance.clearTag();
     return <>{styles}</>;
   });
-
-  useEffect(() => {
-    AOS.init();
-  }, []);
 
   if (typeof window !== "undefined") return <>{children}</>;
 
   return (
-    <StyleSheetManager sheet={styledComponentsStyleSheet.instance}>
+    <StyleSheetManager sheet={styleSheet.instance}>
       {children}
     </StyleSheetManager>
   );

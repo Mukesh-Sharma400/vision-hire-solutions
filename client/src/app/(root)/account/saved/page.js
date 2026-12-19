@@ -1,23 +1,38 @@
 "use client";
 
-import { JobRow } from "@/app/components/JobCard";
-import { Card, ErrorText, PageTitle, SoftText } from "@/app/components/ui";
+import { JobCard } from "@/app/components/JobCard";
+import { useAuth } from "@/app/components/Providers";
+import {
+  Empty,
+  ErrorText,
+  LinkButton,
+  PageTitle,
+  SoftText,
+} from "@/app/components/ui";
 import { useApi } from "@/app/lib/useApi";
 
 export default function SavedJobsPage() {
+  const { user } = useAuth();
   const { data, error } = useApi("/seeker/saved");
+  // A job leaves the page as soon as it is no longer saved
+  const jobs = data?.items.filter((job) => user.savedJobs.includes(job._id));
   return (
     <>
       <PageTitle>Saved jobs</PageTitle>
       {error && <ErrorText>{error.message}</ErrorText>}
       {!data && !error && <SoftText>Loading...</SoftText>}
-      {data?.items.length === 0 && (
-        <Card>
-          <SoftText>Jobs you save appear here while they are open.</SoftText>
-        </Card>
+      {jobs?.length === 0 && (
+        <Empty
+          title="No saved jobs"
+          text="Use the bookmark on a job to keep it here while it is open."
+        >
+          <LinkButton href="/jobs">Find jobs</LinkButton>
+        </Empty>
       )}
-      {data?.items.map((job) => (
-        <JobRow key={job._id} job={job} />
+      {jobs?.map((job) => (
+        <div key={job._id}>
+          <JobCard job={job} />
+        </div>
       ))}
     </>
   );

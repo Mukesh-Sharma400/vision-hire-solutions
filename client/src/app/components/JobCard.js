@@ -2,172 +2,169 @@
 
 import Link from "next/link";
 import styled from "styled-components";
-import { formatDate, formatSalary, jobIcon } from "@/app/lib/jobs";
+import { formatDate, formatSalary } from "@/app/lib/jobs";
+import { useSavedJob } from "@/app/lib/useSavedJob";
 
-const shadow = `rgba(50, 50, 93, 0.25) 0px 2px 5px -1px,
-    rgba(0, 0, 0, 0.3) 0px 1px 3px -1px`;
-
-// For a grid or narrow column
-export const JobCard = ({ job }) => (
-  <CardWrapper href={`/job/${job._id}`} data-aos="fade-up">
-    <Icon>
-      <i className={jobIcon(job.title)}></i>
-    </Icon>
-    <Title>{job.title}</Title>
-    <Company>{job.company.name}</Company>
-    <Soft>
-      <i className="bi bi-geo-alt-fill"></i> {job.location} / {job.type}
-    </Soft>
-    <Salary>
-      <b>{formatSalary(job.salary)}</b> Avg. salary
-    </Salary>
-  </CardWrapper>
-);
-
-// Full width, for lists
-export const JobRow = ({ job }) => (
-  <RowWrapper href={`/job/${job._id}`}>
-    <Icon>
-      <i className={jobIcon(job.title)}></i>
-    </Icon>
-    <RowData>
-      <Title>{job.title}</Title>
+// The whole card opens the job, with the save button on top of it
+export const JobCard = ({ job }) => {
+  const { canSave, isSaved, toggle } = useSavedJob(job._id);
+  return (
+    <Wrapper>
+      <Top>
+        <div>
+          <h3>
+            <CardLink href={`/job/${job._id}`}>{job.title}</CardLink>
+          </h3>
+          <p>{job.company.name}</p>
+        </div>
+        {canSave && (
+          <SaveButton
+            type="button"
+            aria-pressed={isSaved}
+            aria-label={`Save ${job.title}`}
+            title={isSaved ? "Remove from saved jobs" : "Save job"}
+            onClick={toggle}
+          >
+            <i
+              className={`bi ${isSaved ? "bi-bookmark-fill" : "bi-bookmark"}`}
+            ></i>
+          </SaveButton>
+        )}
+      </Top>
+      <Salary>{formatSalary(job.salary)}</Salary>
       <JobFacts job={job} />
-      <Tags tags={job.tags} date={job.publishedAt} />
-    </RowData>
-  </RowWrapper>
-);
+      {job.tags?.length > 0 && <Tags tags={job.tags} />}
+    </Wrapper>
+  );
+};
 
 export const JobFacts = ({ job }) => (
   <Facts>
-    <span>{job.company.name}</span>
-    <span>{job.location}</span>
-    <span>{job.type}</span>
-    <Salary>
-      Avg. salary <b>{formatSalary(job.salary)}</b>
-    </Salary>
+    <li>
+      <i className="bi bi-geo-alt"></i> {job.location}
+    </li>
+    <li>
+      <i className="bi bi-briefcase"></i> {job.type}
+    </li>
+    {job.publishedAt && (
+      <li>
+        <i className="bi bi-calendar3"></i> Posted {formatDate(job.publishedAt)}
+      </li>
+    )}
   </Facts>
 );
 
-export const Tags = ({ tags, date }) => (
-  <TagsWrapper>
+export const Tags = ({ tags }) => (
+  <TagList aria-label="Skills">
     {tags.map((tag) => (
-      <Tag key={tag}>{tag}</Tag>
+      <li key={tag}>{tag}</li>
     ))}
-    {date && (
-      <PostedOn>
-        <i className="bi bi-calendar"></i> {formatDate(date)}
-      </PostedOn>
-    )}
-  </TagsWrapper>
+  </TagList>
 );
 
-const CardWrapper = styled(Link)`
-  width: 100%;
+const Wrapper = styled.article`
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding: 1.5rem;
-  border-radius: 15px;
-  box-shadow: ${shadow};
+  gap: 10px;
+  padding: 22px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.15s;
 
   &:hover {
-    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-color: var(--teal);
+  }
+  &:hover h3 {
+    color: var(--teal);
   }
 `;
 
-const RowWrapper = styled(CardWrapper)`
-  height: auto;
-  flex-direction: row;
-  gap: 1rem;
-
-  @media (max-width: 600px) {
-    flex-direction: column;
-  }
-`;
-
-const RowData = styled.div`
-  width: 100%;
-  min-width: 0;
-`;
-
-const Icon = styled.div`
-  width: 55px;
-  height: 55px;
-  flex-shrink: 0;
+const Top = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 25px;
-  background-color: #f5f5fa;
-  border-radius: 50%;
+  justify-content: space-between;
+  gap: 12px;
+
+  > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  h3 {
+    font-size: 23px;
+  }
+  p {
+    margin-top: 3px;
+    color: var(--soft);
+  }
 `;
 
-const Title = styled.h3`
-  color: black;
-  font-size: 19px;
-  font-weight: 700;
+const CardLink = styled(Link)`
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  &:focus-visible {
+    outline: 0;
+    box-shadow: none;
+  }
+  &:focus-visible::after {
+    outline: 3px solid var(--marigold);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
 `;
 
-const Company = styled.p`
-  font-size: 15px;
-  font-weight: 600;
-`;
+const SaveButton = styled.button`
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin: -8px -10px 0 0;
+  font-size: 20px;
+  color: var(--teal);
+  border-radius: var(--radius-small);
 
-const Soft = styled.p`
-  color: #63668a;
-  font-size: 15px;
+  &:hover {
+    background: var(--mist);
+  }
 `;
 
 const Salary = styled.p`
-  font-size: 14px;
-  color: #63668a;
+  font-family: var(--heading);
+  font-size: 19px;
+  font-weight: 600;
+`;
 
-  b {
-    display: inline-block;
-    color: black;
-    font-weight: 600;
-    border: 1px solid darkgray;
-    padding: 5px 12px;
-    border-radius: 25px;
+const Facts = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  color: var(--soft);
+
+  i {
+    margin-right: 3px;
+    font-size: 0.9em;
   }
 `;
 
-const Facts = styled.div`
+const TagList = styled.ul`
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  margin-top: 6px;
-  font-size: 15px;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 6px;
 
-  span::after {
-    content: "/";
-    color: #8083a3;
-    margin-left: 10px;
+  li {
+    padding: 2px 10px;
+    font-size: 15px;
+    background: var(--mist);
+    border-radius: 6px;
   }
-`;
-
-const TagsWrapper = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-`;
-
-const Tag = styled.span`
-  font-size: 13px;
-  font-weight: 600;
-  color: #63668a;
-  background-color: #f5f5fa;
-  padding: 6px 12px;
-  border-radius: 25px;
-`;
-
-const PostedOn = styled.span`
-  margin-left: auto;
-  font-size: 14px;
-  font-weight: 600;
 `;

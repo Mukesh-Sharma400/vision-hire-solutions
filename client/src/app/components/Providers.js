@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import Toast from "./Toast";
+import { dashboards } from "@/app/data/site";
 import { api } from "@/app/lib/api";
 
 const AuthContext = createContext(null);
@@ -22,12 +23,8 @@ export const useAuth = () => useContext(AuthContext);
 // Call the result with a message to show it for a few seconds
 export const useToast = () => useContext(ToastContext);
 
-// Where each kind of account goes after logging in
-export const DASHBOARDS = {
-  seeker: "/account",
-  company: "/company",
-  admin: "/admin",
-};
+// The page each kind of account starts on
+export const homeOf = (user) => dashboards[user.role][0].path;
 
 export default function Providers({ children }) {
   const [user, setUser] = useState(null);
@@ -40,7 +37,7 @@ export default function Providers({ children }) {
     setToast({ visible: true, message });
     timer.current = setTimeout(
       () => setToast({ visible: false, message: "" }),
-      4000
+      4000,
     );
   }, []);
 
@@ -61,7 +58,7 @@ export default function Providers({ children }) {
         setUser(null);
       },
     }),
-    [user, isLoading]
+    [user, isLoading],
   );
 
   return (
@@ -78,8 +75,9 @@ export default function Providers({ children }) {
 
 const ToastWrapper = styled.div`
   position: fixed;
-  top: ${(props) => (props.$visible ? "10%" : "-20%")};
+  bottom: 24px;
   left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
+  z-index: 20;
+  transform: translate(-50%, ${(props) => (props.$visible ? 0 : "200%")});
+  transition: transform 0.25s;
 `;

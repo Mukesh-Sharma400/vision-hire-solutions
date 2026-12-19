@@ -1,7 +1,7 @@
 "use client";
 
 import { useSave } from "@/app/lib/useSave";
-import { Button, Card, Field, Form } from "./ui";
+import { Button, Card, CardTitle, Form, PasswordField } from "./ui";
 
 export const PasswordForm = () => {
   const { save, isSaving, fields } = useSave();
@@ -18,26 +18,24 @@ export const PasswordForm = () => {
   return (
     <Card>
       <Form onSubmit={handleSubmit}>
-        <h2 className="h5 fw-bold">Change password</h2>
-        <Field
+        <CardTitle>Change password</CardTitle>
+        <PasswordField
           label="Current password"
           name="currentPassword"
-          type="password"
           autoComplete="current-password"
           required
           error={fields.currentPassword}
         />
-        <Field
+        <PasswordField
           label="New password"
           name="newPassword"
-          type="password"
           autoComplete="new-password"
           minLength={8}
           required
           hint="At least 8 characters. Other devices will be logged out."
           error={fields.newPassword}
         />
-        <Button type="submit" disabled={isSaving}>
+        <Button type="submit" $kind="plain" disabled={isSaving}>
           Change password
         </Button>
       </Form>

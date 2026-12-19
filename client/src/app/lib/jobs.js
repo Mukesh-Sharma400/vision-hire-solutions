@@ -6,22 +6,13 @@ export const JOB_TYPES = [
   "Remote",
 ];
 
-const ICONS = [
-  [/design/i, "bi-palette"],
-  [/data|analyst/i, "bi-bar-chart"],
-  [/cloud/i, "bi-cloud"],
-  [/devops|server|backend|network/i, "bi-server"],
-  [/mobile|app\b/i, "bi-phone"],
-  [/security/i, "bi-key"],
-  [/writ|content/i, "bi-file-text"],
-  [/engineer|developer|software/i, "bi-laptop"],
-];
+const LAKH = 100_000;
 
-export const jobIcon = (title) =>
-  `bi ${ICONS.find(([pattern]) => pattern.test(title))?.[1] ?? "bi-briefcase"}`;
-
+// People compare Indian salaries in lakhs: 12,50,000 is "₹12.5 lakh a year"
 export const formatSalary = (salary) =>
-  `₹${salary.toLocaleString("en-IN")}/year`;
+  salary >= LAKH
+    ? `₹${(salary / LAKH).toLocaleString("en-IN", { maximumFractionDigits: 2 })} lakh a year`
+    : `₹${salary.toLocaleString("en-IN")} a year`;
 
 // A fixed time zone, so the server and the browser write the same date
 export const formatDate = (date) =>

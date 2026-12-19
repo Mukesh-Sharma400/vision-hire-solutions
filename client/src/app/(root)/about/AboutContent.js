@@ -1,330 +1,91 @@
 "use client";
 
-import Image from "next/image";
 import styled from "styled-components";
-import { members } from "@/app/data/site";
-import Ready from "@/app/sections/Ready";
+import { Container, LinkButton, PageTitle } from "@/app/components/ui";
 
-import person1 from "../../../../public/assets/person1.jpg";
+const promises = [
+  {
+    title: "Companies are checked",
+    text: "A person looks at every company and every job before it appears here.",
+  },
+  {
+    title: "Salaries are shown",
+    text: "Every job says what it pays, so you know before you apply.",
+  },
+  {
+    title: "You hear what happened",
+    text: "Companies update your application, and you see it on your account.",
+  },
+];
 
 export default function AboutContent() {
   return (
     <>
-      <DisplayWrapper>
-        <HeaderWrapper>
-          <Heading data-aos="fade-up">About Us</Heading>
-          <Description data-aos="fade-up" data-aos-delay="100">
-            Learn more about who we are and what drives us.
-          </Description>
-        </HeaderWrapper>
-        <MissionValueIntroWrapper>
-          <MissionValueWrapper>
-            <MissionValueCard data-aos="fade-up">
-              <MissionValueHeading>Our missions</MissionValueHeading>
-              <MissionValueDescription>
-                Our mission is to inspire meaningful pursuits that connect with
-                the heart and mind. We strive to turn dreams into reality
-                through innovation, dedication, and purpose-driven action.
-              </MissionValueDescription>
-            </MissionValueCard>
-            <MissionValueCard data-aos="fade-up">
-              <MissionValueHeading>Our values</MissionValueHeading>
-              <MissionValueDescription>
-                We value perseverance, integrity, and the power of ideas to
-                create change. Our focus is on excellence, collaboration, and
-                fostering meaningful connections.
-              </MissionValueDescription>
-            </MissionValueCard>
-          </MissionValueWrapper>
-          <ReviewCard data-aos="fade-up">
-            <ReviewText>
-              ❝ I needed a change, to be able to make more money and have a life
-              outside my job. Vision Hire Solutions helped me discover something
-              better. ❞
-            </ReviewText>
-            <ReviewImageNameWrapper>
-              <ReviewImage src={person1} alt="person1" quality={100} />
-              <ReviewNameWrapper>
-                <ReviewerName>Ravi Kumar</ReviewerName>
-                <ReviewerDescription>
-                  Software Developer at Infosys Ltd.
-                </ReviewerDescription>
-              </ReviewNameWrapper>
-            </ReviewImageNameWrapper>
-          </ReviewCard>
-        </MissionValueIntroWrapper>
-        <HeaderWrapper id="members">
-          <ShortHeading data-aos="fade-up">Meet the team</ShortHeading>
-          <ShortDescription data-aos="fade-up" data-aos-delay="100">
-            Get to know the people driving our vision forward.
-          </ShortDescription>
-        </HeaderWrapper>
-        <MembersWrapper>
-          {members.map((member, index) => (
-            <MemberWrapper key={index} data-aos="fade-up">
-              <MemberImage src={member.image} alt={member.name} quality={100} />
-              <MemberName>{member.name}</MemberName>
-              <MemberDescription>{member.position}</MemberDescription>
-            </MemberWrapper>
-          ))}
-        </MembersWrapper>
-        <Ready />
-      </DisplayWrapper>
+      <Top>
+        <Container>
+          <PageTitle>We help people and companies find each other.</PageTitle>
+          <p>
+            Vision Hire Solutions is a job portal for India, based in Navi
+            Mumbai. Looking for work should be clear from the first search to
+            the final answer, and so should hiring.
+          </p>
+        </Container>
+      </Top>
+      <Promises>
+        {promises.map((promise) => (
+          <section key={promise.title}>
+            <h2>{promise.title}</h2>
+            <p>{promise.text}</p>
+          </section>
+        ))}
+      </Promises>
+      <Actions>
+        <LinkButton href="/jobs">Find jobs</LinkButton>
+        <LinkButton href="/register?role=company" $kind="plain">
+          Post a job
+        </LinkButton>
+      </Actions>
     </>
   );
 }
 
-const DisplayWrapper = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  margin: 0 0 4rem;
-`;
+const Top = styled.section`
+  padding: clamp(56px, 9vw, 120px) 0;
+  color: white;
+  background: var(--peacock);
 
-const HeaderWrapper = styled.div`
-  width: 100%;
-  height: 250px;
-  border-radius: 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1rem;
-  padding: 0 100px;
-
-  @media (max-width: 1024px) {
-    padding: 0 50px;
+  h1 {
+    max-width: 16ch;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1;
   }
-  @media (max-width: 768px) {
-    padding: 0 40px;
-  }
-  @media (max-width: 550px) {
-    padding: 0 30px;
-  }
-  @media (max-width: 425px) {
-    padding: 0 20px;
+  p {
+    max-width: 56ch;
+    margin-top: 24px;
+    font-size: clamp(18px, 1.6vw, 21px);
+    color: #d5e6e2;
   }
 `;
 
-const Heading = styled.h1`
-  font-size: 60px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  margin-top: 50px !important;
-  filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04))
-    drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
-
-  @media (max-width: 1024px) {
-    font-size: 50px;
-  }
-  @media (max-width: 768px) {
-    font-size: 40px;
-  }
-`;
-
-const Description = styled.p`
-  max-width: 600px;
-  font-size: 18px;
-  color: #8083a3;
-  filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04))
-    drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
-
-  @media (max-width: 500px) {
-    font-size: 16px;
-  }
-`;
-
-const MissionValueIntroWrapper = styled.div`
-  width: 100%;
-  display: flex;
-  gap: 2rem;
-
-  @media (max-width: 768px) {
-    flex-direction: column;
-  }
-`;
-
-const MissionValueWrapper = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-`;
-
-const MissionValueCard = styled.div`
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1rem;
-  padding: 2rem;
-  background-color: #f5f5fa;
-  border-radius: 20px;
-`;
-
-const MissionValueHeading = styled.h3`
-  font-size: 20px;
-  font-weight: 700;
-`;
-
-const MissionValueDescription = styled.p`
-  font-size: 16px;
-`;
-
-const ReviewCard = styled.div`
-  width: 100%;
-  height: 500px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-image: url("/assets/gradient-background.jpg");
-  background-size: cover;
-  background-position: center;
-  border-radius: 20px;
-  padding: 2rem;
-
-  @media (max-width: 768px) {
-    gap: 3rem;
-    height: fit-content;
-  }
-`;
-
-const ReviewText = styled.p`
-  font-size: 29px;
-  font-weight: 600;
-  font-style: italic;
-
-  @media (max-width: 425px) {
-    font-size: 25px;
-  }
-  @media (max-width: 375px) {
-    font-size: 22px;
-  }
-  @media (max-width: 320px) {
-    font-size: 20px;
-  }
-`;
-
-const ReviewImageNameWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-`;
-
-const ReviewImage = styled(Image)`
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-`;
-
-const ReviewNameWrapper = styled.div``;
-
-const ReviewerName = styled.p`
-  font-size: 16px;
-  font-weight: 600;
-`;
-
-const ReviewerDescription = styled.p`
-  font-size: 16px;
-`;
-
-const ShortHeading = styled.h1`
-  font-size: 50px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  margin-top: 50px !important;
-  filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04))
-    drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
-
-  @media (max-width: 1024px) {
-    font-size: 40px;
-  }
-  @media (max-width: 768px) {
-    font-size: 30px;
-  }
-`;
-
-const ShortDescription = styled.p`
-  max-width: 800px;
-  font-size: 16px;
-  filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04))
-    drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
-
-  @media (max-width: 500px) {
-    font-size: 14px;
-  }
-`;
-
-const MembersWrapper = styled.div`
-  width: 100%;
+const Promises = styled(Container)`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: -2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 36px;
+  padding-top: clamp(48px, 6vw, 80px);
 
-  @media (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
+  h2 {
+    font-size: 27px;
   }
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
+  p {
+    margin-top: 8px;
+    color: var(--soft);
   }
 `;
 
-const MemberWrapper = styled.div`
-  width: 100%;
-  height: 100%;
+const Actions = styled(Container)`
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding: 2rem;
-  border-radius: 15px;
-  cursor: pointer;
-  box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px,
-    rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
-
-  &:hover {
-    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-    transition: box-shadow 0.3s ease-in-out !important;
-  }
-`;
-
-const MemberImage = styled(Image)`
-  width: 70px;
-  height: 70px;
-  min-width: 70px;
-  min-height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: black;
-  background-color: #f5f5fa;
-  border-radius: 50%;
-  filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04))
-    drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
-
-  @media (max-width: 320px) {
-    width: 60px;
-    height: 60px;
-    min-width: 60px;
-    min-height: 60px;
-  }
-`;
-
-const MemberName = styled.p`
-  color: black;
-  font-size: 20px;
-  font-weight: 700;
-`;
-
-const MemberDescription = styled.p`
-  color: #8083a3;
-  font-size: 17px;
-
-  @media (max-width: 320px) {
-    font-size: 15px;
-  }
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 40px;
+  padding-bottom: 96px;
 `;

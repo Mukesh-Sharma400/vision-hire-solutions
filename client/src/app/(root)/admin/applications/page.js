@@ -20,12 +20,12 @@ export default function AdminApplicationsPage() {
       title="Applications"
       path="/admin/applications"
       filters={FILTERS}
-      empty="No applications here."
+      empty={{ title: "No applications here" }}
       renderItem={(application) => (
         <Item
           title={`${application.seeker.name} for ${application.job.title}`}
           lines={[
-            `${application.company.name} / ${application.seeker.email}`,
+            `${application.company.name}, ${application.seeker.email}`,
             `Applied on ${formatDate(application.createdAt)}`,
           ]}
           badge={<Badge status={application.status} />}

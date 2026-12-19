@@ -1,13 +1,15 @@
 "use client";
 
-import styled from "styled-components";
 import { useState } from "react";
+import styled from "styled-components";
 import { api } from "@/app/lib/api";
 import { useApi } from "@/app/lib/useApi";
 import { useToast } from "./Providers";
 import {
   Button,
   Card,
+  CardTitle,
+  Empty,
   ErrorText,
   Input,
   PageTitle,
@@ -15,10 +17,12 @@ import {
   Pill,
   PillRow,
   SoftText,
+  TextLink,
 } from "./ui";
 
 // A dashboard page that lists things from the API. `renderItem` receives the item
-// and `act`, which sends a change, says it worked and loads the list again.
+// and `act`, which sends a change, says it worked and loads the list again. `empty`
+// is what <Empty> shows when there is nothing.
 export const ListPage = ({
   title,
   action,
@@ -30,9 +34,15 @@ export const ListPage = ({
   renderItem,
 }) => {
   const showToast = useToast();
-  const [search, setSearch] = useState({ q: "", status: initialFilter, page: 1 });
+  const [search, setSearch] = useState({
+    q: "",
+    status: initialFilter,
+    page: 1,
+  });
   const [isBusy, setIsBusy] = useState(false);
-  const { data, error, reload } = useApi(`${path}?${new URLSearchParams(search)}`);
+  const { data, error, reload } = useApi(
+    `${path}?${new URLSearchParams(search)}`,
+  );
 
   const act = async (method, actionPath, body, message) => {
     setIsBusy(true);
@@ -53,7 +63,9 @@ export const ListPage = ({
   return (
     <>
       <Top>
-        <PageTitle>{typeof title === "function" ? title(data) : title}</PageTitle>
+        <PageTitle>
+          {typeof title === "function" ? title(data) : title}
+        </PageTitle>
         {action}
       </Top>
       {filters && (
@@ -62,7 +74,9 @@ export const ListPage = ({
             <Pill
               key={filter.value}
               aria-pressed={search.status === filter.value}
-              onClick={() => setSearch({ ...search, status: filter.value, page: 1 })}
+              onClick={() =>
+                setSearch({ ...search, status: filter.value, page: 1 })
+              }
             >
               {filter.label}
             </Pill>
@@ -93,9 +107,9 @@ export const ListPage = ({
       {data && (
         <List disabled={isBusy}>
           {data.items.length === 0 && (
-            <Card>
-              <SoftText>{isPastEnd ? "Nothing on this page." : empty}</SoftText>
-            </Card>
+            <Empty
+              {...(isPastEnd ? { title: "Nothing on this page" } : empty)}
+            />
           )}
           {data.items.map((item) => (
             <Card key={item._id}>{renderItem(item, act)}</Card>
@@ -114,40 +128,54 @@ export const ListPage = ({
 };
 
 // One thing in a list: what it is on the left, its status and buttons on the right
-export const Item = ({ title, lines = [], badge, actions, children }) => (
-  <ItemWrapper>
-    <ItemMain>
-      <ItemTitle>{title}</ItemTitle>
-      {lines.filter(Boolean).map((line, index) => (
-        <SoftText key={index}>{line}</SoftText>
-      ))}
-      {children}
-    </ItemMain>
-    <PillRow>
-      {badge}
-      {actions}
-    </PillRow>
-  </ItemWrapper>
+// `footer` runs along the bottom.
+export const Item = ({
+  title,
+  lines = [],
+  badge,
+  actions,
+  footer,
+  children,
+}) => (
+  <>
+    <ItemWrapper>
+      <ItemMain>
+        <CardTitle>{title}</CardTitle>
+        {lines.filter(Boolean).map((line, index) => (
+          <SoftText key={index}>{line}</SoftText>
+        ))}
+        {children}
+      </ItemMain>
+      <PillRow>
+        {badge}
+        {actions}
+      </PillRow>
+    </ItemWrapper>
+    {footer && <ItemFooter>{footer}</ItemFooter>}
+  </>
 );
 
 export const LongText = styled.p`
-  margin-top: 8px !important;
+  margin-top: 10px;
+  max-width: 70ch;
   white-space: pre-line;
   overflow-wrap: anywhere;
 `;
 
+// Email addresses, phone numbers and files, side by side
+export const Links = styled.p`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 8px;
+`;
+
 export const ResumeLink = ({ resume }) =>
   resume && (
-    <TextLink href={`/api/resumes/${resume._id}`}>
+    <TextLink as="a" href={`/api/resumes/${resume._id}`}>
       <i className="bi bi-file-earmark-pdf"></i> {resume.filename}
     </TextLink>
   );
-
-export const TextLink = styled.a`
-  font-weight: 600;
-  color: #2f62bd;
-  overflow-wrap: anywhere;
-`;
 
 const Top = styled.div`
   display: flex;
@@ -182,8 +210,6 @@ const ItemMain = styled.div`
   min-width: 0;
 `;
 
-const ItemTitle = styled.h2`
-  font-size: 18px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
+const ItemFooter = styled.div`
+  margin-top: 18px;
 `;

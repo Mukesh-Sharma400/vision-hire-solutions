@@ -17,7 +17,7 @@ export const api = async (path, { method = "GET", body } = {}) => {
   const data = await response.json().catch(() => null);
   if (!response.ok || !data) {
     const error = new Error(
-      data?.message ?? "Something went wrong. Please try again."
+      data?.message ?? "Something went wrong. Please try again.",
     );
     error.status = response.status;
     error.fields = data?.fields ?? {};

@@ -6,8 +6,8 @@ import { formatDate, formatSalary } from "@/app/lib/jobs";
 
 const FILTERS = [
   { value: "pending", label: "Waiting" },
-  { value: "published", label: "Published" },
-  { value: "rejected", label: "Rejected" },
+  { value: "published", label: "Live" },
+  { value: "rejected", label: "Not approved" },
   { value: "closed", label: "Closed" },
   { value: "", label: "All" },
 ];
@@ -20,7 +20,7 @@ export default function AdminJobsPage() {
       filters={FILTERS}
       initialFilter="pending"
       searchLabel="Job title"
-      empty="No jobs here."
+      empty={{ title: "No jobs here" }}
       renderItem={(job, act) => {
         const set = (status, message) => () =>
           act("PATCH", `/admin/jobs/${job._id}`, { status }, message);
@@ -29,7 +29,7 @@ export default function AdminJobsPage() {
           <Item
             title={job.title}
             lines={[
-              `${job.company.name} / ${job.location} / ${job.type} / ${formatSalary(job.salary)}`,
+              `${job.company.name}, ${job.location}, ${job.type}, ${formatSalary(job.salary)}`,
               `Added on ${formatDate(job.createdAt)}`,
               job.company.status !== "approved" &&
                 "Its company isn't approved, so this job stays hidden until it is.",
@@ -38,10 +38,15 @@ export default function AdminJobsPage() {
             actions={
               <>
                 {isOpen && job.status !== "published" && (
-                  <Button onClick={set("published", "Job approved")}>Approve</Button>
+                  <Button onClick={set("published", "Job approved")}>
+                    Approve
+                  </Button>
                 )}
                 {isOpen && job.status !== "rejected" && (
-                  <Button $light onClick={set("rejected", "Job rejected")}>
+                  <Button
+                    $kind="plain"
+                    onClick={set("rejected", "Job rejected")}
+                  >
                     Reject
                   </Button>
                 )}

@@ -1,8 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { Item, ListPage } from "@/app/components/ListPage";
-import { Badge, Button, LinkButton, Notice } from "@/app/components/ui";
+import {
+  Badge,
+  Button,
+  LinkButton,
+  Notice,
+  PillRow,
+  TextLink,
+} from "@/app/components/ui";
 import { formatDate } from "@/app/lib/jobs";
 import { useApi } from "@/app/lib/useApi";
 
@@ -20,48 +26,64 @@ export default function CompanyJobsPage() {
     <>
       {notice && (
         <Notice>
-          {notice} <Link href="/company/profile">Company details</Link>
+          {notice}{" "}
+          <TextLink href="/company/profile">See company details</TextLink>
         </Notice>
       )}
       <ListPage
-        title="Jobs"
+        title="Jobs and applicants"
         action={<LinkButton href="/company/jobs/new">Post a job</LinkButton>}
         path="/company/jobs"
-        empty="You haven't posted any jobs yet."
+        empty={{
+          title: "No jobs yet",
+          text: "Post your first job. We check it before it goes live.",
+          children: (
+            <LinkButton href="/company/jobs/new">Post a job</LinkButton>
+          ),
+        }}
         renderItem={(job, act) => {
           const isClosed = job.status === "closed";
           return (
             <Item
-              title={job.title}
+              title={
+                job.status === "published" ? (
+                  <TextLink href={`/job/${job._id}`}>{job.title}</TextLink>
+                ) : (
+                  job.title
+                )
+              }
               lines={[
-                `${job.location} / ${job.type}`,
-                `Added on ${formatDate(job.createdAt)} / ${job.views} views`,
+                `${job.location}, ${job.type}`,
+                `Added on ${formatDate(job.createdAt)}, ${job.views} ${job.views === 1 ? "view" : "views"}`,
               ]}
               badge={<Badge status={job.status} />}
-              actions={
-                <>
+              footer={
+                <PillRow>
                   <LinkButton href={`/company/jobs/${job._id}/applications`}>
                     Applicants ({job.applications})
                   </LinkButton>
-                  <LinkButton href={`/company/jobs/${job._id}/edit`} $light>
+                  <LinkButton
+                    href={`/company/jobs/${job._id}/edit`}
+                    $kind="plain"
+                  >
                     Edit
                   </LinkButton>
                   {(isClosed || job.status === "published") && (
                     <Button
-                      $light
+                      $kind="plain"
                       onClick={() =>
                         act(
                           "PATCH",
                           `/company/jobs/${job._id}/open`,
                           { isOpen: isClosed },
-                          isClosed ? "Job reopened" : "Job closed"
+                          isClosed ? "Job reopened" : "Job closed",
                         )
                       }
                     >
                       {isClosed ? "Reopen" : "Close"}
                     </Button>
                   )}
-                </>
+                </PillRow>
               }
             />
           );

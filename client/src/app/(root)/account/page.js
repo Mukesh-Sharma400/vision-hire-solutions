@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { Item, ListPage } from "@/app/components/ListPage";
-import { Badge, Button, LinkButton } from "@/app/components/ui";
+import { StatusSteps } from "@/app/components/StatusSteps";
+import { ConfirmButton, LinkButton, TextLink } from "@/app/components/ui";
 import { formatDate } from "@/app/lib/jobs";
 
 const canWithdraw = ["applied", "shortlisted", "interview"];
@@ -11,49 +11,46 @@ export default function ApplicationsPage() {
   return (
     <ListPage
       title="My applications"
-      action={<LinkButton href="/jobs">Find jobs</LinkButton>}
       path="/seeker/applications"
-      empty="You haven't applied for any jobs yet."
+      empty={{
+        title: "No applications yet",
+        text: "When you apply for a job, you can follow it here.",
+        children: <LinkButton href="/jobs">Find jobs</LinkButton>,
+      }}
       renderItem={(application, act) => {
         const { job, company } = application;
+        const isLive = job.status === "published";
         return (
           <Item
             title={
-              job.status === "published" ? (
-                <Link href={`/job/${job._id}`}>{job.title}</Link>
+              isLive ? (
+                <TextLink href={`/job/${job._id}`}>{job.title}</TextLink>
               ) : (
                 job.title
               )
             }
             lines={[
-              `${company.name} / ${job.location} / ${job.type}`,
+              `${company.name}, ${job.location}`,
               `Applied on ${formatDate(application.createdAt)}`,
-              job.status !== "published" && "This job is no longer open.",
+              !isLive && "This job is no longer open.",
             ]}
-            badge={<Badge status={application.status} />}
             actions={
               canWithdraw.includes(application.status) && (
-                <Button
-                  $light
-                  onClick={() => {
-                    if (
-                      window.confirm(
-                        "Withdraw this application? You can't apply for this job again."
-                      )
-                    ) {
-                      act(
-                        "POST",
-                        `/seeker/applications/${application._id}/withdraw`,
-                        undefined,
-                        "Application withdrawn"
-                      );
-                    }
-                  }}
-                >
-                  Withdraw
-                </Button>
+                <ConfirmButton
+                  label="Withdraw"
+                  question="Withdraw? You can't apply for this job again."
+                  onConfirm={() =>
+                    act(
+                      "POST",
+                      `/seeker/applications/${application._id}/withdraw`,
+                      undefined,
+                      "Application withdrawn",
+                    )
+                  }
+                />
               )
             }
+            footer={<StatusSteps status={application.status} />}
           />
         );
       }}

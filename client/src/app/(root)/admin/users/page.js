@@ -20,25 +20,27 @@ export default function AdminUsersPage() {
       path="/admin/users"
       filters={FILTERS}
       searchLabel="Name or email"
-      empty="No users here."
+      empty={{ title: "No users found" }}
       renderItem={(user, act) => (
         <Item
           title={user.name}
           lines={[
             user.email,
-            `${ROLES[user.role]} / Joined on ${formatDate(user.createdAt)}`,
+            `${ROLES[user.role]}, joined on ${formatDate(user.createdAt)}`,
           ]}
           badge={user.isBlocked && <Badge status="blocked" />}
           actions={
             user.role !== "admin" && (
               <Button
-                $light
+                $kind="plain"
                 onClick={() =>
                   act(
                     "PATCH",
                     `/admin/users/${user._id}`,
                     { isBlocked: !user.isBlocked },
-                    user.isBlocked ? "User unblocked" : "User blocked and logged out"
+                    user.isBlocked
+                      ? "User unblocked"
+                      : "User blocked and logged out",
                   )
                 }
               >

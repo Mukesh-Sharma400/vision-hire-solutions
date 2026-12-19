@@ -1,7 +1,7 @@
 "use client";
 
-import { Item, ListPage, LongText, TextLink } from "@/app/components/ListPage";
-import { Button } from "@/app/components/ui";
+import { Item, Links, ListPage, LongText } from "@/app/components/ListPage";
+import { Button, TextLink } from "@/app/components/ui";
 import { formatDate } from "@/app/lib/jobs";
 
 const FILTERS = [
@@ -17,20 +17,20 @@ export default function AdminMessagesPage() {
       path="/admin/messages"
       filters={FILTERS}
       initialFilter="new"
-      empty="No messages here."
+      empty={{ title: "No messages here" }}
       renderItem={(message, act) => (
         <Item
           title={message.name}
           lines={[`Sent on ${formatDate(message.createdAt)}`]}
           actions={
             <Button
-              $light
+              $kind="plain"
               onClick={() =>
                 act(
                   "PATCH",
                   `/admin/messages/${message._id}`,
                   { isHandled: !message.isHandled },
-                  message.isHandled ? "Marked as new" : "Marked as done"
+                  message.isHandled ? "Marked as new" : "Marked as done",
                 )
               }
             >
@@ -38,12 +38,14 @@ export default function AdminMessagesPage() {
             </Button>
           }
         >
-          <p className="d-flex flex-wrap gap-3">
-            <TextLink href={`mailto:${message.email}`}>{message.email}</TextLink>
+          <Links>
+            <TextLink href={`mailto:${message.email}`}>
+              {message.email}
+            </TextLink>
             {message.phone && (
               <TextLink href={`tel:${message.phone}`}>{message.phone}</TextLink>
             )}
-          </p>
+          </Links>
           <LongText>{message.message}</LongText>
         </Item>
       )}
