@@ -48,6 +48,10 @@ For development, you can run `npm run seed` instead of step 2. It adds the sampl
 2. **API:** in Render, choose New > Blueprint and pick this repository. `render.yaml` has the settings, and Render asks only for `MONGODB_URI`. Then create the admin account by running `npm run create-admin` on your computer, with the same `MONGODB_URI` in `server/.env`.
 3. **Website:** deploy `client` to Vercel. Set `API_URL` to the API's address, then redeploy, because it is read when the site is built.
 
+### Start again with sample data
+
+`npm run reset` in `server` deletes every account, company, job, application, resume and message in the database in `MONGODB_URI`. It then adds four made-up companies with 11 published jobs, and the admin account from the `ADMIN_` settings. It only shows what it would delete unless you run `npm run reset -- --yes`. The sample recruiters get random passwords that are never shown, so nobody can log in as them.
+
 ## Commands
 
 | In       | Command                | What it does                                   |
@@ -55,6 +59,7 @@ For development, you can run `npm run seed` instead of step 2. It adds the sampl
 | `server` | `npm test`             | Tests the API against a temporary database     |
 | `server` | `npm run dev`          | Starts the API and restarts it on changes      |
 | `server` | `npm run create-admin` | Creates the admin account from `.env`          |
+| `server` | `npm run reset`        | Replaces all data with sample data (see above) |
 | `client` | `npm run dev`          | Starts the website for development             |
 | `client` | `npm run build`        | Makes the production build                     |
 | `client` | `npm run lint`         | Checks the code                                |
