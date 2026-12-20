@@ -16,7 +16,8 @@
     "start": "node --env-file-if-exists=.env src/index.js",
     "create-admin": "node --env-file-if-exists=.env src/scripts/create-admin.js",
     "seed": "node --env-file-if-exists=.env src/scripts/seed.js",
-    "test": "node --test"
+    "test": "node --test",
+    "reset": "node --env-file-if-exists=.env src/scripts/reset.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
