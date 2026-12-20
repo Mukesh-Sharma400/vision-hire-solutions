@@ -2,6 +2,10 @@
 
 A job portal for India, where job seekers apply for jobs, companies post them, and an admin approves and manages everything.
 
+![The first screen, with the job search](./thumbnail.webp)
+
+**Live site:** https://vision-hire-solutions.vercel.app
+
 Built by [Mukesh Sharma](https://mukesh-sharma.vercel.app/).
 
 | Folder   | What it is                                                 |
